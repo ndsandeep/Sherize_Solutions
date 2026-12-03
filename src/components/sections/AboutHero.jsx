@@ -325,12 +325,9 @@ export function AboutHero() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-          observer.disconnect();
-        }
+        setHasEntered(entry.isIntersecting);
       },
-      { threshold: 0.1 },
+      { threshold: 0.08 },
     );
     observer.observe(el);
 
@@ -400,8 +397,18 @@ export function AboutHero() {
         {/* Eyebrow */}
         <motion.span
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-          animate={hasEntered ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+          animate={
+            reducedMotion || hasEntered
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 12 }
+          }
+          transition={
+            reducedMotion
+              ? { duration: 0 }
+              : hasEntered
+              ? { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 0.18, ease: "easeOut" }
+          }
           className="inline-flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm uppercase tracking-[0.25em] text-[#D6A35B] font-semibold mb-5 sm:mb-6 drop-shadow-md"
         >
           <span className="h-px w-8 sm:w-12 bg-[#D6A35B]/50" />
@@ -427,24 +434,26 @@ export function AboutHero() {
                           : { filter: "blur(10px)", opacity: 0, y: -14 }
                       }
                       animate={
-                        hasEntered
-                          ? reducedMotion
-                            ? { opacity: 1 }
-                            : {
-                                filter: ["blur(10px)", "blur(4px)", "blur(0px)"],
-                                opacity: [0, 0.65, 1],
-                                y: [-14, 2, 0],
-                              }
-                          : undefined
+                        reducedMotion
+                          ? { opacity: 1 }
+                          : hasEntered
+                          ? {
+                              filter: ["blur(10px)", "blur(4px)", "blur(0px)"],
+                              opacity: [0, 0.65, 1],
+                              y: [-14, 2, 0],
+                            }
+                          : { filter: "blur(10px)", opacity: 0, y: -14 }
                       }
                       transition={
                         reducedMotion
                           ? { duration: 0 }
-                          : {
+                          : hasEntered
+                          ? {
                               duration: wordDuration,
                               delay: idx * wordStagger,
                               ease: [0.22, 1, 0.36, 1],
                             }
+                          : { duration: 0.16, delay: 0, ease: "easeOut" }
                       }
                       className={`inline-block will-change-[transform,filter,opacity]${
                         line.gradient ? " text-gradient drop-shadow-2xl" : ""
@@ -468,20 +477,22 @@ export function AboutHero() {
               : { opacity: 0, y: 18, filter: "blur(8px)" }
           }
           animate={
-            hasEntered
-              ? reducedMotion
-                ? { opacity: 1 }
-                : { opacity: 1, y: 0, filter: "blur(0px)" }
-              : undefined
+            reducedMotion
+              ? { opacity: 1 }
+              : hasEntered
+              ? { opacity: 1, y: 0, filter: "blur(0px)" }
+              : { opacity: 0, y: 18, filter: "blur(8px)" }
           }
           transition={
             reducedMotion
               ? { duration: 0 }
-              : {
+              : hasEntered
+              ? {
                   duration: isMobile ? 0.55 : 0.72,
                   delay: descriptionDelay,
                   ease: [0.22, 1, 0.36, 1],
                 }
+              : { duration: 0.18, delay: 0, ease: "easeOut" }
           }
           className="text-base sm:text-xl text-white/90 leading-relaxed font-light max-w-3xl mx-auto drop-shadow-lg px-1"
         >

@@ -99,11 +99,12 @@ function ScrollRevealWords({ text, gradientWords = new Set(), className = "", as
           stagger: 0.032,
           delay,
           ease: "power3.out",
-          clearProps: "filter,transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
-            once: true,
+            start: "top 90%",
+            end: "bottom 8%",
+            toggleActions: "play reset play reset",
+            invalidateOnRefresh: true,
           },
         },
       );
@@ -234,7 +235,7 @@ export function AboutStory() {
             <div>
               <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-[#167D8D] font-semibold mb-4">
                 <span className="h-px w-8 bg-[#167D8D]/50" />
-                OUR STORY
+                OUR PURPOSE
               </span>
 
               <ScrollRevealWords
@@ -273,7 +274,7 @@ export function AboutStory() {
                     onClick={() => handleSelect(i)}
                     initial={reducedMotion ? false : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: false, amount: 0.15 }}
                     transition={
                       reducedMotion
                         ? { duration: 0 }
