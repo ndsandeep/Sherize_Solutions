@@ -1,11 +1,14 @@
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { WaveDivider } from "@/components/shared/WaveDivider";
 import { Link } from "react-router-dom";
 import { ArrowRight, Download } from "lucide-react";
+import { prefersReducedMotion } from "@/lib/motion";
 import { PageShell, CTASection } from "@/components/layout/PageShell";
 import { AboutHero } from "@/components/sections/AboutHero";
 import { AboutStory } from "@/components/sections/AboutStory";
+import { FoundersStory } from "@/components/sections/FoundersStory";
 import { InfinityStory } from "@/components/sections/InfinityStory";
-import { LeadershipCards } from "@/components/sections/LeadershipCards";
 import { BackButton } from "@/components/layout/BackButton";
 
 function SectionDivider() {
@@ -13,6 +16,17 @@ function SectionDivider() {
 }
 
 export default function AboutPage() {
+  const [reducedMotion, setReducedMotion] = useState(() => prefersReducedMotion());
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   return (
     <PageShell>
       <BackButton />
@@ -25,37 +39,45 @@ export default function AboutPage() {
 
       <SectionDivider />
 
-      {/* Interactive Our Story Section */}
+      {/* Editorial Founders Story Section */}
+      <FoundersStory />
+
+      <SectionDivider />
+
+      {/* Interactive Our Purpose Section */}
       <AboutStory />
 
       <SectionDivider />
 
-      <LeadershipCards />
-
-      <SectionDivider />
-
-      <CTASection
-        eyebrow="Your future, your terms"
-        title="Build Your Future With"
-        highlight="Sherize"
-        text="Join a growing platform where technology meets opportunity. Work flexibly, earn confidently, and grow with purpose."
-        actions={
-          <>
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-glow shine"
-            >
-              <Download className="h-4 w-4" /> Download App
-            </a>
-            <Link
-              to="/opportunities"
-              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-ghost-glass"
-            >
-              Explore Careers <ArrowRight className="h-4 w-4" />
-            </Link>
-          </>
-        }
-      />
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <CTASection
+          eyebrow="Your future, your terms"
+          title="Build Your Future With"
+          highlight="Sherize"
+          text="Join a growing platform where technology meets opportunity. Work flexibly, earn confidently, and grow with purpose."
+          actions={
+            <>
+              <a
+                href="#"
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-glow shine"
+              >
+                <Download className="h-4 w-4" /> Download App
+              </a>
+              <Link
+                to="/opportunities"
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-ghost-glass"
+              >
+                Explore Careers <ArrowRight className="h-4 w-4" />
+              </Link>
+            </>
+          }
+        />
+      </motion.div>
     </PageShell>
   );
 }
