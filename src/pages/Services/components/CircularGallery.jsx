@@ -18,6 +18,9 @@ function getServiceRoute(title = "") {
   if (t.includes("mobile")) return "/services/mobile-app-development";
   if (t.includes("ui/ux") || t.includes("design")) return "/services/ui-ux-design-company";
   if (t.includes("marketing")) return "/services/digital-marketing-services";
+  if (t.includes("bpo calling")) return "/services/bpo-calling";
+  if (t.includes("business development associate")) return "/services/business-development-associate";
+  if (t.includes("customer care executive")) return "/services/customer-care-executive";
   return `/services?service=${toSlug(title)}`;
 }
 

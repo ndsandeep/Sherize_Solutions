@@ -951,6 +951,8 @@
 .services-tl-row {
   position: relative;
   display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   align-items: flex-start;
   width: 100%;
   padding-left: 3.25rem;
@@ -959,15 +961,88 @@
 @media (min-width: 768px) {
   .services-tl-row {
     padding-left: 0;
-  }
-
-  .services-tl-row.is-left {
-    justify-content: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
   }
 
   .services-tl-row.is-right {
+    flex-direction: row-reverse;
+  }
+}
+
+.services-tl-opposite {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 768px) {
+  .services-tl-opposite {
+    width: calc(50% - 2.75rem);
+  }
+
+  .services-tl-row.is-left .services-tl-opposite {
+    justify-content: flex-start;
+  }
+
+  .services-tl-row.is-right .services-tl-opposite {
     justify-content: flex-end;
   }
+}
+
+.services-tl-square-box {
+  width: 210px;
+  height: 210px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 2px solid rgba(214, 163, 91, 0.38);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+.services-tl-square-box.is-heading {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.services-tl-square-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: rgba(214, 163, 91, 0.14);
+  border: 1px solid rgba(214, 163, 91, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.services-tl-square-title {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 0.4rem;
+}
+
+.services-tl-square-sub {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+.services-tl-square-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .services-tl-node {

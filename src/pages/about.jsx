@@ -70,9 +70,9 @@ export default function AboutPage() {
               </a>
               <Link
                 to="/opportunities"
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-ghost-glass"
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold bg-[#15222F] hover:bg-[#1B8898] text-white border border-[#D6A35B]/60 shadow-lg hover:-translate-y-0.5 transition-all duration-300"
               >
-                Explore Careers <ArrowRight className="h-4 w-4" />
+                Explore Careers <ArrowRight className="h-4 w-4 text-[#D6A35B]" />
               </Link>
             </>
           }

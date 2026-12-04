@@ -124,27 +124,27 @@ ${message}
             <div className="lg:col-span-5 space-y-4">
               {contacts.map((c, i) => (
                 <DepthReveal key={c.label} delay={i * 0.08} y={40} rotate={6}>
-                <Tilt3D max={7} className="rounded-2xl">
-                <a
-                  href={c.href}
-                  target={c.href?.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
-                  className="group block rounded-2xl p-6 bg-white border border-[rgba(16,29,43,0.1)] shadow-soft transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:-translate-y-1"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
-                      <c.icon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-xs uppercase tracking-wider text-[#4F789E]">
-                        {c.label}
+                  <Tilt3D max={7} className="rounded-2xl">
+                    <a
+                      href={c.href}
+                      target={c.href?.startsWith("http") ? "_blank" : undefined}
+                      rel="noreferrer"
+                      className="group block rounded-2xl p-6 bg-white border border-[rgba(16,29,43,0.1)] shadow-soft transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:-translate-y-1"
+                    >
+                      <div className="flex items-center gap-4">
+                        <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                          <c.icon className="h-5 w-5" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs uppercase tracking-wider text-[#4F789E]">
+                            {c.label}
+                          </div>
+                          <div className="mt-1 font-semibold text-black truncate">{c.value}</div>
+                        </div>
+                        <ArrowRight className="h-4 w-4 ml-auto text-[#4F789E] group-hover:text-primary group-hover:translate-x-1 transition-all" />
                       </div>
-                      <div className="mt-1 font-semibold text-black truncate">{c.value}</div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 ml-auto text-[#4F789E] group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                  </div>
-                </a>
-                </Tilt3D>
+                    </a>
+                  </Tilt3D>
                 </DepthReveal>
               ))}
 
@@ -161,7 +161,7 @@ ${message}
                   <div>
                     <div className="text-sm font-semibold text-black">Remote-first · India</div>
                     <div className="text-xs text-[#4F789E]">
-                      We respond within 24 business hours.
+                      We respond within 24 business hours
                     </div>
                   </div>
                 </div>

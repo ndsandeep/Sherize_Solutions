@@ -15,6 +15,7 @@ import { CareersLogoIntro } from "./components/CareersLogoIntro";
 import { CareersHiring } from "./components/CareersHiring";
 import { CareersLifeSection } from "./components/CareersLifeSection";
 import { CareersOpportunitiesSection } from "./components/CareersOpportunitiesSection";
+import { SpecularButton } from "./components/SpecularButton";
 import "./Careers.css";
 
 function SectionDivider() {
@@ -107,17 +108,11 @@ export default function Careers() {
               >
                 Send Your Resume <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
+              <SpecularButton
                 href={socialLinks?.instagram || "https://www.instagram.com/sherize.solutions"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-ghost-glass group hover:border-pink-500/50 hover:bg-pink-500/10 transition-colors"
-              >
-                <Instagram className="h-4 w-4 text-pink-500 group-hover:scale-110 transition-transform" />
-                <span className="text-white/80 group-hover:text-white transition-colors">
-                  Join for more updates
-                </span>
-              </a>
+                label="Join for more updates"
+                icon="instagram"
+              />
             </>
           }
         />

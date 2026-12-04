@@ -14,6 +14,7 @@ export function ServicesCoreCapabilities({
   subtitle = "Hover over each domain (or tap on mobile) to reveal specialized capabilities and launch dedicated service blueprints.",
 }) {
   const [activeCard, setActiveCard] = useState(null);
+  const domains = SERVICES_MENU;
 
   const toggleCard = (index) => {
     setActiveCard((prev) => (prev === index ? null : index));
@@ -46,8 +47,8 @@ export function ServicesCoreCapabilities({
           )}
         </Reveal>
 
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-3">
-          {SERVICES_MENU.map((col, i) => {
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {domains.map((col, i) => {
             const isOpen = activeCard === i;
 
             return (

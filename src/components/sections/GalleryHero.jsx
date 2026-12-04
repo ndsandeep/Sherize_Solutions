@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { lenisRef, prefersReducedMotion } from "@/lib/motion";
-import teamGroupImg from "@/assets/images/gallery/hero/team-group.jpg";
-import plantGiftingImg from "@/assets/images/gallery/hero/plant-gifting.jpg";
+import teamGroupImg from "@/assets/images/gallery/hero/team-hero-first.jpg";
+import plantGiftingImg from "@/assets/images/gallery/hero/team-group-updated.jpg";
 import officeCelebrationImg from "@/assets/images/gallery/hero/office-celebration.jpg";
 
 const HEADING_LINES = [
