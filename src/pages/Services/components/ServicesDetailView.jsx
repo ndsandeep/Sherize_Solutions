@@ -3,6 +3,102 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 const EXTENDED_SERVICE_DETAILS = {
+  "bpo-calling": {
+    eyebrow: "Business Development",
+    title: "BPO Calling",
+    tagline:
+      "Every enquiry called and every call recorded—inbound and outbound calling operations built for measurable conversion.",
+    overview:
+      "Sherize BPO Calling combines trained agents, client-approved scripts, and real-time QA dashboards to handle up to 3 attempts per lead and 150 calls per day per dedicated agent.",
+    capabilities: [
+      {
+        title: "Outbound Lead Calling",
+        desc: "Immediate follow-ups on ad, website, and walk-in enquiries before leads go cold.",
+      },
+      {
+        title: "Local Caller IDs",
+        desc: "Country-matched caller IDs across India, USA/Canada, UK, Australia, and UAE.",
+      },
+      {
+        title: "100% Call Recording & QA",
+        desc: "Every call is recorded, reviewed by QA analysts, and visible in your live portal.",
+      },
+      {
+        title: "TRAI & DND Compliance",
+        desc: "Consent-based calling with masked customer numbers and encrypted data in transit.",
+      },
+    ],
+    deliverables: [
+      "Client-Approved Calling Scripts",
+      "Live Client Portal & Recordings",
+      "QA-Verified Lead Outcomes",
+      "Daily & Weekly Calling Reports",
+    ],
+  },
+  "business-development-associate": {
+    eyebrow: "Business Development",
+    title: "Business Development Associate",
+    tagline:
+      "Dedicated BDA specialists driving outbound prospecting, lead qualification, and appointment setting for your sales team.",
+    overview:
+      "Our Business Development Associates act as an extension of your revenue team—researching prospects, qualifying interest, and booking high-intent meetings directly onto your calendar.",
+    capabilities: [
+      {
+        title: "Lead Qualification",
+        desc: "Structured discovery calls to qualify budget, timeline, and decision-maker fit.",
+      },
+      {
+        title: "Appointment Setting",
+        desc: "Seamless calendar booking for demos, consultations, and site visits.",
+      },
+      {
+        title: "Pipeline Follow-Ups",
+        desc: "Consistent multi-touch follow-up sequences so no warm prospect slips away.",
+      },
+      {
+        title: "CRM & Reporting",
+        desc: "Clean CRM updates, call notes, and conversion metrics delivered transparently.",
+      },
+    ],
+    deliverables: [
+      "Dedicated Trained BDA",
+      "Qualified Sales Appointments",
+      "Structured CRM Pipeline Notes",
+      "Weekly Conversion Analytics",
+    ],
+  },
+  "customer-care-executive": {
+    eyebrow: "Business Development",
+    title: "Customer Care Executive",
+    tagline:
+      "Empathetic, well-trained Customer Care Executives delivering responsive support, feedback calls, and client retention.",
+    overview:
+      "Sherize Customer Care Executives represent your brand with professionalism—handling inbound enquiries, payment reminders, and post-service feedback calls.",
+    capabilities: [
+      {
+        title: "Inbound Query Resolution",
+        desc: "Prompt, courteous handling of customer questions, bookings, and support tickets.",
+      },
+      {
+        title: "Feedback & Survey Calls",
+        desc: "Structured CSAT and post-delivery check-ins to strengthen client loyalty.",
+      },
+      {
+        title: "Payment & Renewal Reminders",
+        desc: "Polite, timely reminders that keep cash flow smooth and relationships positive.",
+      },
+      {
+        title: "Escalation Management",
+        desc: "Clear 48-hour complaint resolution workflows with full call traceability.",
+      },
+    ],
+    deliverables: [
+      "Dedicated Customer Care Team",
+      "Recorded & QA-Audited Calls",
+      "Customer Feedback Summaries",
+      "Help Desk & Ticket Coordination",
+    ],
+  },
   "bpo-call-center": {
     eyebrow: "Customer Operations & Growth",
     title: "BPO / Call Center",

@@ -44,6 +44,18 @@ export const SERVICES_MENU = [
       { name: "Social Media Marketing", slug: "social-media-marketing" },
     ],
   },
+  {
+    title: "Business Development",
+    slug: "business-development",
+    tagline: "Inbound and outbound calling, lead qualification, and dedicated customer care operations.",
+    eyebrow: "CLIENT GROWTH & OPS",
+    image: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?q=80&w=2070&auto=format&fit=crop",
+    items: [
+      { name: "BPO Calling", slug: "bpo-calling" },
+      { name: "Business Development Associate", slug: "business-development-associate" },
+      { name: "Customer Care Executive", slug: "customer-care-executive" },
+    ],
+  },
 ];
 
 export const SERVICE_ROUTE = "/services";
@@ -559,6 +571,102 @@ export const SERVICES_DATA = {
       "Consistent professional aesthetic that reinforces your brand identity."
     ],
     technologies: ["Buffer", "Later", "Hootsuite", "Canva Pro", "Figma", "CapCut", "LinkedIn"]
+  },
+
+  // 17. BPO Calling
+  "bpo-calling": {
+    title: "BPO Calling",
+    slug: "bpo-calling",
+    category: "Business Development",
+    categorySlug: "business-development",
+    eyebrow: "Sherize BPO Operations",
+    tagline: "Every enquiry called and every call recorded—inbound and outbound calling built for conversion.",
+    heroImage: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?q=80&w=2070&auto=format&fit=crop",
+    overview: "Sherize BPO Calling connects businesses with trained calling agents using client-approved scripts, up to 3 call attempts per lead, and 100% call recording and QA review.",
+    capabilities: [
+      { title: "Outbound Lead Follow-Up", desc: "Immediate follow-ups on website, ad, and walk-in enquiries before leads go cold." },
+      { title: "Local Caller IDs", desc: "Country-matched caller IDs across +91 India, +1 USA/Canada, +44 UK, +61 Australia, and +971 UAE." },
+      { title: "100% QA & Recordings", desc: "Every call is recorded, reviewed by QA analysts, and accessible in the live client portal." },
+      { title: "TRAI & DND Compliance", desc: "Consent-based calling with masked customer phone numbers and encrypted data in transit." },
+    ],
+    deliverables: ["Client-Approved Scripts", "Live Client Portal Access", "QA-Reviewed Recordings", "Daily Performance Reports"],
+    process: [
+      { step: "01", title: "Share Leads", desc: "Upload your consent-based enquiry list securely." },
+      { step: "02", title: "Approve Script", desc: "Nothing goes live without your explicit script approval." },
+      { step: "03", title: "Agents Call", desc: "Trained agents place up to 3 attempts per lead." },
+      { step: "04", title: "QA & Results", desc: "Analysts review every recording and publish live dashboard results." },
+    ],
+    benefits: [
+      "Up to 150 calls per day per dedicated agent.",
+      "100% of calls recorded and QA-audited.",
+      "Live visibility into campaign outcomes via client.sherize.in.",
+      "Every client campaign creates remote career opportunities for women.",
+    ],
+    technologies: ["Sherize BPO Portal", "Client Dashboard", "QA Audio Review", "CRM Sync", "Encrypted Telephony"],
+  },
+
+  // 18. Business Development Associate
+  "business-development-associate": {
+    title: "Business Development Associate",
+    slug: "business-development-associate",
+    category: "Business Development",
+    categorySlug: "business-development",
+    eyebrow: "Revenue & Pipeline Growth",
+    tagline: "Dedicated BDA specialists driving outbound prospecting, lead qualification, and appointment setting.",
+    heroImage: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop",
+    overview: "Our Business Development Associates act as an extension of your sales team—qualifying inbound leads, conducting outbound outreach, and booking high-intent appointments directly into your calendar.",
+    capabilities: [
+      { title: "Lead Qualification", desc: "Structured discovery calls to verify interest, timeline, and decision-maker fit." },
+      { title: "Appointment Setting", desc: "Direct calendar scheduling for demos, consultations, and property/showroom visits." },
+      { title: "Multi-Touch Follow-Ups", desc: "Consistent follow-up sequences so warm prospects stay engaged." },
+      { title: "Pipeline Reporting", desc: "Clean call notes, lead status tracking, and weekly conversion summaries." },
+    ],
+    deliverables: ["Dedicated Trained BDA", "Qualified Sales Appointments", "Structured Call Notes", "Weekly Pipeline Reports"],
+    process: [
+      { step: "01", title: "ICP Alignment", desc: "Defining target audience criteria and qualification questions." },
+      { step: "02", title: "Outreach Setup", desc: "Approving calling scripts and calendar booking workflows." },
+      { step: "03", title: "Active Prospecting", desc: "Daily outbound follow-ups and lead qualification." },
+      { step: "04", title: "Handoff & Optimization", desc: "Warm appointment handoffs and continuous script refinement." },
+    ],
+    benefits: [
+      "Consistent pipeline generation without expanding full-time overhead.",
+      "Higher show-up rates with confirmed, pre-qualified appointments.",
+      "Transparent daily tracking through the Sherize BPO platform.",
+      "Scalable capacity across healthcare, real estate, education, and B2B.",
+    ],
+    technologies: ["Sherize BPO Portal", "CRM Pipelines", "Calendar Scheduling", "Lead Tracking"],
+  },
+
+  // 19. Customer Care Executive
+  "customer-care-executive": {
+    title: "Customer Care Executive",
+    slug: "customer-care-executive",
+    category: "Business Development",
+    categorySlug: "business-development",
+    eyebrow: "Customer Experience & Retention",
+    tagline: "Empathetic, trained Customer Care Executives delivering responsive support and client retention.",
+    heroImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=2070&auto=format&fit=crop",
+    overview: "Sherize Customer Care Executives represent your brand with warmth and accuracy—handling inbound customer queries, feedback and survey calls, and timely payment reminders.",
+    capabilities: [
+      { title: "Inbound Customer Support", desc: "Prompt resolution of customer questions, bookings, and service requests." },
+      { title: "Feedback & Survey Calls", desc: "Structured post-service check-ins and CSAT tracking." },
+      { title: "Payment Reminders", desc: "Courteous, timely payment and renewal follow-up calls." },
+      { title: "48-Hour Escalation Handling", desc: "Structured complaint resolution workflows with full call traceability." },
+    ],
+    deliverables: ["Dedicated Customer Care Agents", "Recorded & QA-Audited Calls", "CSAT & Feedback Summaries", "Support Ticket Coordination"],
+    process: [
+      { step: "01", title: "Knowledge Onboarding", desc: "Training executives on your brand tone, FAQs, and escalation rules." },
+      { step: "02", title: "Desk Launch", desc: "Activating inbound/outbound support lines and ticket workflows." },
+      { step: "03", title: "Quality Auditing", desc: "Continuous call recording review for empathy and accuracy." },
+      { step: "04", title: "Retention Insights", desc: "Sharing recurring customer feedback to improve your product." },
+    ],
+    benefits: [
+      "Responsive customer care that builds long-term brand trust.",
+      "100% call recording and QA oversight.",
+      "Flexible coverage tailored to your business hours and time zones.",
+      "Supports women professionals building remote customer-operations careers.",
+    ],
+    technologies: ["Sherize Client Portal", "Help Desk Tickets", "QA Monitoring", "Encrypted Call Logs"],
   },
 };
 

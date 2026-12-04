@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { Cpu, ShieldCheck, Award } from "lucide-react";
 import { TrueFocus } from "./TrueFocus";
 
 const PROCESS_STEPS = [
@@ -9,6 +10,12 @@ const PROCESS_STEPS = [
     title: "Discover",
     desc: "We immerse ourselves in your business objectives, target audience, and market landscape to uncover high-impact opportunities.",
     deliverables: ["Stakeholder Alignment", "Market & UX Research", "Technical Audit"],
+    opposite: {
+      type: "heading",
+      title: "Technology",
+      subtitle: "Modern stacks, cloud portals, and scalable digital engineering.",
+      icon: Cpu,
+    },
   },
   {
     num: "02",
@@ -16,6 +23,11 @@ const PROCESS_STEPS = [
     title: "Plan",
     desc: "We translate insights into a crystal-clear execution blueprint, sprint schedule, and scalable system architecture.",
     deliverables: ["System Blueprint", "Sprint Roadmap", "Resource Planning"],
+    opposite: {
+      type: "image",
+      alt: "Sherize Technology Architecture",
+      img: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop",
+    },
   },
   {
     num: "03",
@@ -23,6 +35,12 @@ const PROCESS_STEPS = [
     title: "Design",
     desc: "Our designers craft intuitive user journeys, modern visual systems, and interactive prototypes built to convert.",
     deliverables: ["Wireframes & Flows", "Brand Design System", "Interactive Prototype"],
+    opposite: {
+      type: "heading",
+      title: "Promise",
+      subtitle: "Transparent delivery, QA-verified quality, and client-first trust.",
+      icon: ShieldCheck,
+    },
   },
   {
     num: "04",
@@ -30,6 +48,11 @@ const PROCESS_STEPS = [
     title: "Develop",
     desc: "Our engineers build fast, modular, production-ready applications with modern frameworks and seamless integrations.",
     deliverables: ["Frontend & Backend", "API Integrations", "CI/CD Automation"],
+    opposite: {
+      type: "image",
+      alt: "Sherize Quality Promise",
+      img: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+    },
   },
   {
     num: "05",
@@ -37,6 +60,12 @@ const PROCESS_STEPS = [
     title: "Test",
     desc: "Every feature undergoes rigorous automated and manual testing across devices for zero defects and peak performance.",
     deliverables: ["Cross-Device QA", "Security Hardening", "Speed Benchmarks"],
+    opposite: {
+      type: "heading",
+      title: "Leadership",
+      subtitle: "Women-led excellence guiding every milestone to lasting impact.",
+      icon: Award,
+    },
   },
   {
     num: "06",
@@ -44,6 +73,11 @@ const PROCESS_STEPS = [
     title: "Launch & Support",
     desc: "We execute a smooth zero-downtime launch and provide proactive monitoring, updates, and dedicated ongoing support.",
     deliverables: ["Zero-Downtime Launch", "Live Telemetry", "24/7 Dedicated Support"],
+    opposite: {
+      type: "image",
+      alt: "Sherize Leadership Team",
+      img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
+    },
   },
 ];
 
@@ -104,6 +138,7 @@ export function ServicesProcess() {
           <div className="services-tl-list">
             {PROCESS_STEPS.map((step, index) => {
               const isLeft = index % 2 === 0;
+              const OppIcon = step.opposite.icon;
 
               return (
                 <motion.div
@@ -126,7 +161,7 @@ export function ServicesProcess() {
                     <span className="services-tl-node-inner" />
                   </motion.div>
 
-                  {/* Step Content (Alternating Left / Right of Middle Line) */}
+                  {/* Step Content */}
                   <div className="services-tl-content">
                     <span className="services-tl-step-label">{step.stepLabel}</span>
                     <h3 className="services-tl-step-title">
@@ -140,6 +175,29 @@ export function ServicesProcess() {
                         </span>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Opposite Side Square Box (Heading or Image for Technology, Promise, Leadership) */}
+                  <div className="services-tl-opposite">
+                    {step.opposite.type === "heading" ? (
+                      <div className="services-tl-square-box is-heading">
+                        <div className="services-tl-square-icon">
+                          <OppIcon className="w-7 h-7 text-[#D6A35B]" />
+                        </div>
+                        <h4 className="services-tl-square-title">{step.opposite.title}</h4>
+                        <p className="services-tl-square-sub">{step.opposite.subtitle}</p>
+                      </div>
+                    ) : (
+                      <div className="services-tl-square-box is-image">
+                        <img
+                          src={step.opposite.img}
+                          alt={step.opposite.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="services-tl-square-img"
+                        />
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               );

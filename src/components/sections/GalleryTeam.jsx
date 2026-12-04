@@ -3,10 +3,11 @@ import { createPortal } from "react-dom";
 import { motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
 import { lenisRef, prefersReducedMotion } from "@/lib/motion";
-import teamEightLogoImg from "@/assets/images/gallery/team/team-eight-logo.jpg";
+import teamEightLogoImg from "@/assets/images/gallery/team/team-eight-updated.jpg";
 import teamElevenGroupImg from "@/assets/images/gallery/team/team-eleven-group.jpg";
 import teamFivePortraitImg from "@/assets/images/gallery/team/team-five-portrait.jpg";
 import teamThreeWomenImg from "@/assets/images/gallery/team/team-three-women.jpg";
+import teamCollabLaptopsImg from "@/assets/images/gallery/team/team-collab-laptops.jpg";
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
@@ -14,7 +15,7 @@ const TEAM_PHOTOS = [
   {
     id: "team-eight-logo",
     src: teamEightLogoImg,
-    alt: "Eight Sherize team members standing together in front of the Sherize logo",
+    alt: "Sherize team members standing together in front of the Sherize logo",
     orientation: "landscape",
     delay: 0.12,
   },
@@ -38,6 +39,13 @@ const TEAM_PHOTOS = [
     alt: "Three Sherize women team members smiling together in front of the Sherize logo",
     orientation: "portrait",
     delay: 0.38,
+  },
+  {
+    id: "team-collab-laptops",
+    src: teamCollabLaptopsImg,
+    alt: "Sherize team members collaborating at their desks with laptops",
+    orientation: "portrait",
+    delay: 0.44,
   },
 ];
 

@@ -15,6 +15,7 @@ import { SplitText } from "./components/SplitText";
 import { ServicesProcess } from "./components/ServicesProcess";
 import { ServicesWhyChoose } from "./components/ServicesWhyChoose";
 import { ServicesDetailView } from "./components/ServicesDetailView";
+import { SpecularButton } from "./components/SpecularButton";
 import "./Services.css";
 
 function SectionDivider() {
@@ -28,13 +29,42 @@ function toSlug(text = "") {
     .replace(/(^-|-$)/g, "");
 }
 
+const EXTRA_CAROUSEL_SERVICES = [
+  {
+    id: "bd-bpo-calling",
+    title: "BPO Calling",
+    desc: "Dedicated inbound and outbound BPO calling campaigns with 100% call recording, QA review, and local caller IDs.",
+    img: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?q=80&w=1200&auto=format&fit=crop",
+  },
+  {
+    id: "bd-associate",
+    title: "Business Development Associate",
+    desc: "Proactive lead qualification, appointment setting, and outbound follow-ups to accelerate your sales pipeline.",
+    img: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop",
+  },
+  {
+    id: "bd-customer-care",
+    title: "Customer Care Executive",
+    desc: "Empathetic, trained customer care executives handling queries, feedback calls, and ongoing client retention.",
+    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1200&auto=format&fit=crop",
+  },
+];
+
 export default function Services() {
   const [services, setServices] = useState([]);
   const [searchParams] = useSearchParams();
   const activeSlug = searchParams.get("service");
 
   useEffect(() => {
-    const loadServices = () => setServices(dataService.getServices());
+    const loadServices = () => {
+      const base = dataService.getServices() || [];
+      const existingTitles = new Set(base.map((s) => s.title?.toLowerCase()));
+      const merged = [
+        ...base,
+        ...EXTRA_CAROUSEL_SERVICES.filter((e) => !existingTitles.has(e.title.toLowerCase())),
+      ];
+      setServices(merged);
+    };
     loadServices();
 
     window.addEventListener("sherize_data_updated", loadServices);
@@ -123,12 +153,7 @@ export default function Services() {
               >
                 Start Your Project <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-ghost-glass"
-              >
-                Contact Us <ArrowRight className="h-4 w-4" />
-              </Link>
+              <SpecularButton to="/contact" label="Contact Us" />
             </>
           }
         />

@@ -16,6 +16,7 @@ import { PortfolioServicesCoverflow } from "./components/PortfolioServicesCoverf
 import { PortfolioWebsitesShowcase } from "./components/PortfolioWebsitesShowcase";
 import { PortfolioWebAppPortals } from "./components/PortfolioWebAppPortals";
 import { PortfolioMobileShowcase } from "./components/PortfolioMobileShowcase";
+import { SpecularButton } from "./components/SpecularButton";
 
 import {
   AI_TECH_CAPABILITIES,
@@ -180,12 +181,7 @@ export default function Portfolio() {
               >
                 Request a Quotation <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium btn-ghost-glass"
-              >
-                Explore Services <ArrowRight className="h-4 w-4" />
-              </Link>
+              <SpecularButton to="/services" label="Explore Services" />
             </>
           }
         />
