@@ -84,11 +84,14 @@ export const SERVICES_PILLARS = [
 
 export const WEBSITE_PROJECTS = [
   {
+    number: "01",
     name: "CodeWizen",
-    category: "Education",
-    url: "https://codewizen.com",
+    category: "Education & Technology",
+    url: "https://codewizen.com/",
     displayUrl: "codewizen.com",
     status: "Website Live",
+    ctaLabel: "Visit Website",
+    imageKey: "codewizen",
     objective:
       "Build a digital presence and student outreach ecosystem for a tech institute focused on real skills and placement for students.",
     contributions: [
@@ -99,11 +102,14 @@ export const WEBSITE_PROJECTS = [
     deliverables: ["Website Live", "Social Page Handling", "CRT Program App (In Progress)"],
   },
   {
+    number: "02",
     name: "Alankrita (Annamma Traders)",
-    category: "Saree Retail",
-    url: "https://annammatraders.in",
+    category: "Saree Retail & E-commerce",
+    url: "https://annammatraders.in/",
     displayUrl: "annammatraders.in",
     status: "Website Live",
+    ctaLabel: "Visit Website",
+    imageKey: "alankrita",
     objective:
       "Establish a modern online storefront and brand presence for a Hyderabad saree brand of Annamma Traders known for home showroom visits.",
     contributions: [
@@ -114,11 +120,14 @@ export const WEBSITE_PROJECTS = [
     deliverables: ["Website Live", "Social Page Handling", "Business App (In Progress)"],
   },
   {
+    number: "03",
     name: "HiringMama",
-    category: "Careers Platform",
-    url: "https://hiringmama.com",
+    category: "Careers & Recruitment Platform",
+    url: "https://hiringmama.com/",
     displayUrl: "hiringmama.com",
     status: "Website Live",
+    ctaLabel: "Visit Website",
+    imageKey: "hiringmama",
     objective:
       "Create an accessible career discovery platform that helps people find their next job opportunity.",
     contributions: [
@@ -128,11 +137,14 @@ export const WEBSITE_PROJECTS = [
     deliverables: ["Website Live", "Mobile App (In Progress)"],
   },
   {
+    number: "04",
     name: "Legendary Business Awards",
-    category: "Client Website",
+    category: "Business Awards & Events",
     url: "https://legendarybusinessawards.com/",
     displayUrl: "legendarybusinessawards.com",
     status: "Website Live",
+    ctaLabel: "Visit Website",
+    imageKey: "legendary-business-awards",
     objective:
       "Live client website delivered by Sherize Solutions for business recognition and awards showcase.",
     contributions: [
@@ -143,11 +155,14 @@ export const WEBSITE_PROJECTS = [
     needsConfirmation: true,
   },
   {
+    number: "05",
     name: "Sindu Advertisers",
-    category: "Client Website",
-    url: "https://www.sinduadvertisers.com/",
+    category: "Advertising & Brand Services",
+    url: "https://sinduadvertisers.com/",
     displayUrl: "sinduadvertisers.com",
     status: "Website Live",
+    ctaLabel: "Visit Website",
+    imageKey: "sindu-advertisers",
     objective:
       "Live client website delivered by Sherize Solutions for advertising and brand services.",
     contributions: [
@@ -155,6 +170,47 @@ export const WEBSITE_PROJECTS = [
       "Extended module breakdown and project metrics marked for confirmation.",
     ],
     deliverables: ["Website Live", "Detailed Case Study (Confirmation Pending)"],
+    needsConfirmation: true,
+  },
+  {
+    number: "06",
+    name: "PR Agencies",
+    category: "Advertising, Public Relations & Media",
+    url: "https://pr-agencies-two.vercel.app/",
+    displayUrl: "pr-agencies-two.vercel.app",
+    status: "Preview Available",
+    statusNote: "Staging preview hosted on Vercel; production domain pending connection.",
+    ctaLabel: "View Website Preview",
+    imageKey: "pr-agencies",
+    objective:
+      "A modern digital platform showcasing creative advertising, public relations, media solutions, and brand communication services.",
+    contributions: [
+      "Modern brand-focused website design.",
+      "Interactive service presentation.",
+      "Animated visual storytelling.",
+      "Dedicated company and service information.",
+    ],
+    deliverables: ["Preview Available", "Interactive Presentation", "Visual Storytelling"],
+  },
+  {
+    number: "07",
+    name: "Maruti Jewellery",
+    category: "Luxury Jewellery & Retail",
+    url: "https://marutijewellers.in/",
+    displayUrl: "marutijewellers.in",
+    status: "Website Live",
+    statusNote: "Subject to confirming the production URL is operational.",
+    ctaLabel: "Visit Website",
+    imageKey: "maruti-jewellery",
+    objective:
+      "A premium jewellery website showcasing timeless elegance, heritage craftsmanship, and curated jewellery collections.",
+    contributions: [
+      "Luxury brand-focused visual design.",
+      "Jewellery collection presentation.",
+      "Brand storytelling.",
+      "Customer enquiry and WhatsApp contact options.",
+    ],
+    deliverables: ["Website Live", "Collection Showcase", "WhatsApp Enquiry"],
     needsConfirmation: true,
   },
 ];

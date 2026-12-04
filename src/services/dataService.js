@@ -207,8 +207,8 @@ const DEFAULT_EMPOWERMENT = [
 ];
 
 const DEFAULT_CONTACT = {
-  email: "info@sherize.com",
-  phone: "+7672073746",
+  email: "info@sherize.in",
+  phone: "+91 7672073746",
   address:
     "Flat No 101, R V Heights, Hitech City Kothaguda, Serilingampalle (M), Hyderabad, Telangana 500084",
   mapUrl: "https://maps.app.goo.gl/DgGVjhvx31cUVycM9",
