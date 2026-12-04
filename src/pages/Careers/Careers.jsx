@@ -12,6 +12,7 @@ import { dataService } from "@/services/dataService";
 import { useState, useEffect } from "react";
 
 import { CareersLogoIntro } from "./components/CareersLogoIntro";
+import { CareersHiring } from "./components/CareersHiring";
 import { CareersLifeSection } from "./components/CareersLifeSection";
 import { CareersOpportunitiesSection } from "./components/CareersOpportunitiesSection";
 import "./Careers.css";
@@ -77,6 +78,9 @@ export default function Careers() {
             </Reveal>
           </div>
         </section>
+
+        {/* Current Job Openings Section */}
+        <CareersHiring />
 
         {/* Life at Sherize Section (Static ShinyText Heading + Hover-Only Matter) */}
         <CareersLifeSection />

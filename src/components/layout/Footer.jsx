@@ -25,6 +25,18 @@ export function Footer() {
     return () => window.removeEventListener("sherize_data_updated", loadData);
   }, []);
 
+  const rawEmail = (contact.email || "").trim();
+  const displayEmail =
+    !rawEmail || rawEmail.toLowerCase().endsWith("@sherize.com")
+      ? "info@sherize.in"
+      : rawEmail;
+  const normalizedPhone = (contact.phone || "").replace(/\s+/g, "");
+  const displayPhone =
+    !normalizedPhone || normalizedPhone === "+7672073746" || normalizedPhone === "7672073746"
+      ? "+91 76720 73746"
+      : contact.phone;
+  const telPhone = displayPhone.replace(/\s+/g, "");
+
   return (
     <footer
       id="contact"
@@ -198,18 +210,19 @@ export function Footer() {
                 <ul className="space-y-4 text-white/50 text-sm">
                   <li>
                     <a
-                      href={`mailto:${contact.email}`}
-                      className="hover:text-primary transition-colors flex items-center gap-2"
+                      href={`mailto:${displayEmail}`}
+                      className="relative z-10 hover:text-primary transition-colors inline-flex items-center gap-2 cursor-pointer"
                     >
-                      <Mail size={14} /> {contact.email}
+                      <Mail size={14} className="shrink-0" aria-hidden="true" />
+                      <span>{displayEmail}</span>
                     </a>
                   </li>
                   <li>
                     <a
-                      href={`tel:${contact.phone}`}
+                      href={`tel:${telPhone}`}
                       className="hover:text-primary transition-colors flex items-center gap-2"
                     >
-                      <Phone size={14} /> {contact.phone}
+                      <Phone size={14} /> {displayPhone}
                     </a>
                   </li>
                   <li className="flex items-center gap-2">
@@ -232,10 +245,6 @@ export function Footer() {
         {/* Bottom Bar */}
         <Reveal delay={400}>
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <p className="text-white/40 text-sm font-light">
-              Â© {new Date().getFullYear()} Sherize Solutions Private Limited.
-            </p>
-
             <div className="flex items-center gap-6 text-sm text-white/40">
               <Link to="/privacy" className="hover:text-white transition-colors">
                 Privacy Policy
