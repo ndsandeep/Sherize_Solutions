@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { prefersReducedMotion, hasFinePointer } from "@/lib/motion";
 import vijayaFounderImg from "@/assets/images/about/founders/1000188972.jpg";
-import madhuriCofounderImg from "@/assets/images/about/founders/1000191185.jpg";
+import madhuriCofounderImg from "@/assets/images/about/founders/1000194335.jpg";
 import chapter04HardestPartImg from "@/assets/images/about-story/chapter-04-hardest-part.png";
 import chapter05BuildingRightImg from "@/assets/images/about-story/chapter-05-building-it-right.png";
 import chapter06WomenStayImg from "@/assets/images/about-story/chapter-06-women-who-chose-to-stay.png";
@@ -223,6 +223,8 @@ function FounderEditorialPortrait({
   designation,
   side,
   reducedMotion,
+  imgClassName = "w-full h-full object-contain",
+  imgStyle,
 }) {
   const frameRef = useRef(null);
   const isInView = useInView(frameRef, { once: false, amount: 0.12 });
@@ -281,14 +283,15 @@ function FounderEditorialPortrait({
       >
         <motion.div
           style={reducedMotion ? undefined : { y: imageParallaxY }}
-          className="relative aspect-[3/4] w-full bg-[#101D2B]"
+          className="relative aspect-[3/4] w-full bg-[#101D2B] overflow-hidden"
         >
           <img
             src={src}
             alt={alt}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-contain"
+            style={imgStyle}
+            className={imgClassName}
           />
         </motion.div>
 
@@ -533,11 +536,17 @@ export function FoundersStory({ id = "founders-story" }) {
           <div className="lg:col-span-5 order-1 lg:order-2">
             <FounderEditorialPortrait
               src={madhuriCofounderImg}
-              alt="Datti Madhuri, Co-founder and COO at Sherize Solutions"
+              alt="Datti Madhuri, Co-founder and COO at Sherize Solutions, in a royal blue saree"
               name="Datti Madhuri"
               designation="Co-founder & COO"
               side="right"
               reducedMotion={reducedMotion}
+              imgClassName="w-full h-full object-cover"
+              imgStyle={{
+                objectPosition: "44% 38%",
+                transformOrigin: "44% 39%",
+                transform: "scale(1.55)",
+              }}
             />
           </div>
         </div>

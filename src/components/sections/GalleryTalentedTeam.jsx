@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { prefersReducedMotion } from "@/lib/motion";
-import oduruPremSaiImg from "@/assets/images/gallery/team-profiles/oduru-prem-sai.jpg";
+import vedhaSamhitaImg from "@/assets/images/gallery/team-profiles/vedha-samhita.jpg";
+import yalamuriAnushaImg from "@/assets/images/gallery/team-profiles/yalamuri-anusha.jpg";
+import vigneswariImg from "@/assets/images/gallery/team-profiles/vigneswari.jpg";
 import guttiGaneshImg from "@/assets/images/gallery/team-profiles/gutti-ganesh.jpg";
 import vamshiThallapellyImg from "@/assets/images/gallery/team-profiles/vamshi-thallapelly.jpg";
 import ponagantiPravalikaImg from "@/assets/images/gallery/team-profiles/ponaganti-pravalika.jpg";
@@ -16,15 +18,37 @@ const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 // Reusable employee profiles registry — append additional team members here
 const EMPLOYEE_PROFILES = [
   {
-    id: "oduru-prem-sai",
-    name: "Oduru Prem Sai",
-    designation: "Business Development Manager",
-    department: "Business Development",
-    src: oduruPremSaiImg,
-    alt: "Oduru Prem Sai, Business Development Manager at Sherize Solutions",
-    cropOrigin: "52.3% 26.2%",
-    cropScale: 3.2,
-    objectPosition: "50% 50%",
+    id: "vedha-samhita",
+    name: "Vedha Samhita",
+    designation: "HR Executive",
+    department: "HR DEPARTMENT",
+    src: vedhaSamhitaImg,
+    alt: "Vedha Samhita, HR Executive at Sherize Solutions",
+    cropOrigin: "49% 38%",
+    cropScale: 1.55,
+    objectPosition: "50% 42%",
+  },
+  {
+    id: "yalamuri-anusha",
+    name: "Yalamuri Anusha",
+    designation: "HR Executive",
+    department: "HR DEPARTMENT",
+    src: yalamuriAnushaImg,
+    alt: "Yalamuri Anusha, HR Executive at Sherize Solutions",
+    cropOrigin: "50% 15%",
+    cropScale: 1,
+    objectPosition: "50% 12%",
+  },
+  {
+    id: "vigneswari",
+    name: "Vigneswari",
+    designation: "Software Developer",
+    department: "PRODUCT & TECHNOLOGY",
+    src: vigneswariImg,
+    alt: "Vigneswari, Software Developer at Sherize Solutions",
+    cropOrigin: "50% 15%",
+    cropScale: 1,
+    objectPosition: "50% 12%",
   },
   {
     id: "gutti-ganesh",
@@ -179,9 +203,11 @@ export function EmployeeProfileCard({ employee, index, isInView, reducedMotion }
         <h3 className="font-display text-[15px] sm:text-lg font-bold text-white tracking-tight leading-snug mb-1">
           {employee.name}
         </h3>
-        <p className="text-xs sm:text-sm font-medium text-[#D6A35B] leading-snug mb-2">
-          {employee.designation}
-        </p>
+        {employee.designation && (
+          <p className="text-xs sm:text-sm font-medium text-[#D6A35B] leading-snug mb-2">
+            {employee.designation}
+          </p>
+        )}
         <p className="mt-auto pt-1 text-[10px] sm:text-xs font-medium tracking-wider uppercase text-[#CBD5E1]/80 leading-snug">
           {employee.department}
         </p>
@@ -198,8 +224,6 @@ export function GalleryTalentedTeam({ id = "talented-team" }) {
   useEffect(() => {
     setReducedMotion(prefersReducedMotion());
   }, []);
-
-  const [manager, ...teamMembers] = EMPLOYEE_PROFILES;
 
   return (
     <section
@@ -280,25 +304,13 @@ export function GalleryTalentedTeam({ id = "talented-team" }) {
           </motion.p>
         </div>
 
-        {/* Row 1: Business Development Manager centered with consistent card dimensions */}
-        <div className="flex justify-center mb-5 sm:mb-7 lg:mb-9 max-w-[300px] min-[360px]:max-w-none mx-auto">
-          <div className="w-full min-[360px]:w-[calc(50%-7px)] sm:w-[calc(50%-10px)] lg:w-[calc(25%-18px)]">
-            <EmployeeProfileCard
-              employee={manager}
-              index={0}
-              isInView={isInView}
-              reducedMotion={reducedMotion}
-            />
-          </div>
-        </div>
-
-        {/* Rows 2 & 3: Remaining 8 employees — 4 per row desktop, 2 per row mobile (>=360px) */}
+        {/* Single Uniform Team Grid — 4 per row desktop, 2 per row tablet/mobile (>=360px) */}
         <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 items-stretch max-w-[300px] min-[360px]:max-w-none mx-auto">
-          {teamMembers.map((employee, index) => (
+          {EMPLOYEE_PROFILES.map((employee, index) => (
             <EmployeeProfileCard
               key={employee.id}
               employee={employee}
-              index={index + 1}
+              index={index}
               isInView={isInView}
               reducedMotion={reducedMotion}
             />
