@@ -5,6 +5,7 @@ import { WaveDivider } from "@/components/shared/WaveDivider";
 import { HomeEmpowerment } from "@/components/sections/HomeEmpowerment";
 import { WhoWeAre } from "@/components/sections/WhoWeAre";
 import { HomeWhyChoose } from "@/components/sections/HomeWhyChoose";
+import { HomeFAQ } from "@/components/sections/HomeFAQ";
 import { CoreCapabilitiesCards } from "@/components/sections/CoreCapabilitiesCards";
 import { OrbCTA } from "@/components/shared/OrbCTA";
 import { ServiceMarquee } from "@/components/sections/ServiceMarquee";
@@ -31,6 +32,7 @@ export default function Index() {
         <SectionDivider />
         <HomeWhyChoose />
         <SectionDivider />
+        <HomeFAQ />
         <OrbCTA />
       </PageShell>
     </>
